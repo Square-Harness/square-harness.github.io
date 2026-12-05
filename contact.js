@@ -1,8 +1,11 @@
 const contactDialog = document.querySelector('#contact-dialog');
-const contactOpen = document.querySelector('[data-contact-open]');
+const contactOpeners = document.querySelectorAll('[data-contact-open]');
 const contactClose = document.querySelector('[data-contact-close]');
 
-contactOpen.addEventListener('click', () => contactDialog.showModal());
+contactOpeners.forEach((button) => {
+  button.addEventListener('click', () => contactDialog.showModal());
+  button.hidden = false;
+});
 contactClose.addEventListener('click', () => contactDialog.close());
 contactDialog.addEventListener('click', (event) => {
   if (event.target !== contactDialog) return;
@@ -12,7 +15,6 @@ contactDialog.addEventListener('click', (event) => {
     contactDialog.close();
   }
 });
-contactOpen.hidden = false;
 
 const contactForm = document.querySelector('.contact-form');
 const contactStatus = document.querySelector('[data-contact-status]');

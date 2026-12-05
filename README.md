@@ -3,30 +3,77 @@
 The organization website: <https://squareharness.org/>.
 The hosted application: <https://app.squareharness.org/>.
 
-GitHub Pages publishes the root of `main`. The site uses HTML, CSS, and a small
-script for the contact dialog, with no build step. Edit `index.html` for content
-and search metadata, and `style.css` for presentation. The `CNAME` file attaches
-`squareharness.org` to this existing GitHub Pages deployment; Cloudflare manages
-DNS. The Open Square Harness button leads to the separate, protected app
-subdomain.
+GitHub Pages publishes the root of `main`. The site is plain HTML, CSS and two
+small scripts, with no build step. The Open Square Harness buttons lead to the
+separate, protected app subdomain. The `CNAME` file attaches `squareharness.org`
+to this GitHub Pages deployment; Cloudflare manages DNS.
 
-When changing the stylesheet, update its `v` query value in both HTML pages
-so returning browsers fetch the new CSS. Keep the screenshot's inline size
-limit so it also fits when a stylesheet is unavailable or cached.
+## Files
+
+- `index.html`: the page, its text and its search metadata. Everything meant to
+  be read is in this file, so the page is complete without JavaScript.
+- `style.css`: the presentation. It follows the reader's system: the app's Paper
+  theme when it is light, Blue when it is dark.
+- `site.js`: the page's motion. It replays a conversation in the miniature,
+  cycles the examples of "What you can ask", and turns the square off the right
+  edge as the page scrolls. With reduced motion it shows the finished
+  conversation, still, and neither cycles the examples nor turns the square.
+- `contact.js`: the contact dialog.
+- `contact-sent.html`: the page shown after a message is submitted.
+- `assets/`: icons, fonts and their licences.
+
+## The miniature
+
+The large picture under the introduction is not a screenshot. It is a scripted
+reconstruction of the interface, drawn in HTML and CSS. Its text and its start
+state are in `index.html` (the figure with `id="stage"`); the script of the
+conversation, with its timings and the states it goes through, is in `site.js`.
+The miniature is decorative for assistive technology; its caption describes it.
+Below 752 px of viewport width it shows the conversation alone.
+
+## Content that comes from the app
+
+The skills' names, summaries and examples come from the app:
+`frontend/src/modeCalls.ts` and `frontend/src/views/StartPage.tsx` in the
+[Square Harness repository](https://github.com/Square-Harness/Square-Harness).
+Each skill's example is in the `data-example` attribute of its list item.
+"New in version" comes from `frontend/src/whatsNew.ts`. Update both, and the
+version number, at each release.
+
+## Logo, fonts and licences
 
 The logo, palette and fonts come from the
 [Square Harness interface](https://github.com/Square-Harness/Square-Harness/tree/main/frontend).
-Font licenses are included in `assets/fonts/`. The copied interface assets
-retain their upstream license and notice in `assets/`.
+The icons (`assets/icon.svg`, the PNG icons and `favicon.ico`) show the flat
+mark: an ink square with a small white square.
+
+`assets/fonts/` holds Square Concrete (regular, italic, bold), Square
+Typewriter (regular) and Atkinson Hyperlegible Next. Square Concrete and Square
+Typewriter are subset and renamed versions of Computer Modern Unicode, under
+the SIL Open Font License 1.1 in `OFL-square-concrete.txt`; Atkinson
+Hyperlegible Next has its own licence file. The copied interface assets retain
+their upstream licence and notice in `assets/`.
+
+## Cache values
+
+The HTML pages load `style.css`, `site.js`, `contact.js` and the icons with a
+`v` query value, such as `style.css?v=20261205-redesign`. When you change one of
+these files, change its `v` value in both HTML pages so that returning browsers
+fetch the new version.
+
+## Search
 
 `robots.txt` and `sitemap.xml` allow discovery of the canonical homepage.
 Search engines decide when to crawl and index it.
 
-The Contact button opens a native dialog. Close it with the close button,
-Escape, or a click outside the window. `contact.js` handles opening and closing;
-the browser provides modal focus management. The form stays hidden by default,
-including when a stylesheet is unavailable. Without JavaScript, an email link
-is shown instead.
+## Contact
+
+Three buttons open the contact dialog: Contact in the header, Contact us in
+the Help us section, and Contact in the footer. The dialog is a native dialog:
+close it with the close button, Escape, or a click outside the window; the
+browser provides modal focus management. `contact.js` handles opening, closing
+and sending. The buttons are shown only when the script runs; without
+JavaScript, email links are shown instead.
 
 The contact form posts JSON to a server-side relay hosted with Sites. The relay
 keeps its Slack incoming webhook in secret runtime configuration and forwards
