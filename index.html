@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Square Harness | Open-source AI tools for mathematical research</title>
-  <meta name="description" content="Square Harness is an open-source tool for mathematical research with language models, built for researchers who want to run and control their own AI systems.">
+  <title>Square Harness | AI tools for mathematical research</title>
+  <meta name="description" content="Explore conjectures, check proofs and write mathematics with a language model of your choice. Run Square Harness on your computer or a research server.">
   <link rel="canonical" href="https://squareharness.org/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="color-scheme" content="light dark">
@@ -17,13 +17,13 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261205">
   <link rel="preload" href="/assets/fonts/square-concrete-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261205-redesign">
-  <script src="/site.js?v=20261205-redesign" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261226-app">
+  <script src="/site.js?v=20261226-app" defer></script>
   <script src="/contact.js?v=20261205-redesign" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Square Harness">
   <meta property="og:title" content="Square Harness">
-  <meta property="og:description" content="An open-source tool for mathematical research with language models. AI systems that researchers can run and control themselves.">
+  <meta property="og:description" content="Explore conjectures, check proofs and write mathematics with a language model of your choice.">
   <meta property="og:url" content="https://squareharness.org/">
   <meta property="og:image" content="https://squareharness.org/assets/icon-512.png">
   <meta property="og:image:width" content="512">
@@ -31,7 +31,7 @@
   <meta property="og:image:alt" content="Square Harness logo">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Square Harness">
-  <meta name="twitter:description" content="An open-source tool for mathematical research with language models.">
+  <meta name="twitter:description" content="A research assistant for mathematics.">
   <meta name="twitter:image" content="https://squareharness.org/assets/icon-512.png">
   <meta name="twitter:image:alt" content="Square Harness logo">
   <script type="application/ld+json">
@@ -44,7 +44,7 @@
         "name": "Square Harness",
         "alternateName": "Square-Harness",
         "url": "https://squareharness.org/",
-        "description": "An open-source tool for mathematical research with language models.",
+        "description": "A research assistant for mathematics.",
         "inLanguage": "en",
         "publisher": { "@id": "https://squareharness.org/#organization" },
         "about": { "@id": "https://squareharness.org/#software" }
@@ -61,11 +61,11 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://squareharness.org/#software",
         "name": "Square Harness",
-        "description": "An open-source harness for mathematical research with language models.",
+        "description": "Software for mathematical research with language models, available under the PolyForm Noncommercial License 1.0.0.",
         "url": "https://github.com/Square-Harness/Square-Harness",
         "codeRepository": "https://github.com/Square-Harness/Square-Harness",
-        "programmingLanguage": "Python",
-        "license": "https://www.apache.org/licenses/LICENSE-2.0"
+        "programmingLanguage": ["Python", "TypeScript", "Rust"],
+        "license": "https://polyformproject.org/licenses/noncommercial/1.0.0"
       }
     ]
   }
@@ -74,13 +74,9 @@
 <body>
   <!-- The skills' icons, drawn as in the app; each is used twice, in the miniature's legend and in the list of skills. -->
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M8 12.5l3 3 5.2-6.5"/></symbol>
-    <symbol id="i-typo" viewBox="0 0 24 24"><path d="M6.5 15L11.5 3.5h1L17.5 15M8.6 11h6.8"/><path d="M4 20c1.3-1.6 2.7-1.6 4 0s2.7 1.6 4 0 2.7-1.6 4 0 2.7 1.6 4 0"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.2 17.5h5.6M10.2 20.5h3.6"/><path d="M12 3.5a6 6 0 0 0-3.9 10.6c.7.6 1.1 1.4 1.1 2.4v1h5.6v-1c0-1 .4-1.8 1.1-2.4A6 6 0 0 0 12 3.5z"/></symbol>
     <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19z"/><path d="M14.5 6l3.5 3.5"/></symbol>
-    <symbol id="i-brush" viewBox="0 0 24 24"><path d="M11.9 9.9 19.6 3.1a.95.95 0 0 1 1.3 1.3L14.1 12.1"/><path d="M13.2 8.7 15.3 10.8"/><path d="M11.9 9.9C7.6 9.6 4.9 12.1 4.6 15.4 4.4 17.6 3.9 19.4 2.8 21.2c3.1.3 6.2-.6 8.6-2.8 2.4-2.2 3.4-4.2 2.7-6.3z" fill="currentColor"/></symbol>
-    <symbol id="i-invest" viewBox="0 0 24 24"><path d="M8 12h4V5.5h4m-4 6.5v6.5h4"/><rect x="2.5" y="9.5" width="5" height="5" fill="currentColor"/><rect x="16" y="3" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 12h7M9 16h7"/></symbol>
     <symbol id="i-flask" viewBox="0 0 24 24"><path d="M8.5 3h7"/><path d="M10 3v6.2L4.6 18.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9.2V3"/><path d="M7.3 14.5h9.4"/><circle cx="11.2" cy="17.7" r="0.9"/></symbol>
   </svg>
 
@@ -96,25 +92,26 @@
         <span>Square Harness</span>
       </a>
       <nav aria-label="Project links">
-        <a class="nav-optional" href="#skills">Skills</a>
+        <a class="nav-optional" href="#skills">Examples</a>
         <a class="nav-optional" href="#run">Run it yourself</a>
-        <a href="#help">Help us</a>
+        <a class="nav-optional" href="#help">Help us</a>
         <a class="nav-optional" href="https://github.com/Square-Harness/Square-Harness">GitHub</a>
         <button class="linklike" type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Contact</button>
         <noscript><a href="mailto:vincent.boulard@enpc.fr">Contact</a></noscript>
-        <a class="btn btn-primary" href="https://app.squareharness.org">Open Square Harness</a>
+        <a class="btn btn-primary" href="/download.html">Download the app</a>
       </nav>
     </header>
 
     <main>
       <section class="hero wrap">
-        <h1>An open-source tool for mathematical research with language models.</h1>
-        <p class="lede">Square Harness turns a language model running on your computer, or on a GPU in your lab, into a research assistant for mathematics.</p>
+        <h1>A research assistant for mathematics.</h1>
+        <p class="lede">Explore a conjecture, check a proof or turn your notes into a paper. Choose a language model running on your computer, in your lab or with a provider.</p>
         <div class="cta">
-          <a class="btn btn-primary btn-large" href="https://app.squareharness.org">Open Square Harness</a>
+          <a class="btn btn-primary btn-large" href="/download.html">Download the app</a>
+          <a href="https://app.squareharness.org">Open web app (invite only)</a>
           <a href="https://github.com/Square-Harness/Square-Harness">GitHub repository</a>
         </div>
-        <p class="cta-note">Sign in with your invited email address.</p>
+        <p class="cta-note">Desktop for Mac with Apple silicon and Linux on x86-64. No invitation needed.</p>
       </section>
 
       <!-- A miniature of the interface, in its start state. site.js replays a conversation in it; the caption describes it. -->
@@ -130,16 +127,17 @@
               <div class="side-label">Conversations</div>
               <div class="side-rows">
                 <div class="side-row current new" id="row-new" hidden><strong>Weak compactness in a Hilbert space</strong><span id="row-new-status"></span></div>
-                <div class="side-row"><strong>Mean exit time for Brownian motion</strong><span><b>Model-reviewed proof.</b> The exit time of</span></div>
+                <div class="side-row"><strong>Mean exit time for Brownian motion</strong><span><b>Proof reviewed.</b> The exit time of</span></div>
                 <div class="side-row"><strong>Literature check for narrow escape</strong><span>A draft PDF is available. There are 8</span></div>
                 <div class="side-row"><strong>A domain with a small window</strong><span>TikZ figure: the domain, with a small</span></div>
                 <div class="side-row"><strong>Typos in the draft of Section 4</strong><span>12 corrections, each one checked.</span></div>
               </div>
               <div class="side-foot">
-                <div class="side-model"><i></i><span><b>DeepSeek V4.1 Flash</b><small>Model ready</small></span></div>
+                <div class="side-model"><i></i><span><b>DeepSeek V4.1 Flash</b><small>High reasoning</small></span></div>
                 <div class="side-box">
                   <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="9" width="12" height="11" rx="1.5"/><path d="M8 9V5.5A1.5 1.5 0 0 1 9.5 4h9A1.5 1.5 0 0 1 20 5.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/></svg>Parallel work<b id="parallel">0/10</b></div>
-                  <div class="side-two"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h7M16 7h4M4 17h3M12 17h8"/><rect x="11" y="4.5" width="5" height="5" rx="1"/><rect x="7" y="14.5" width="5" height="5" rx="1"/></svg>Personalization</span><span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 11v5.5M12 7.6v.4"/></svg>About</span></div>
+                  <div class="side-two"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h7M16 7h4M4 17h3M12 17h8"/><rect x="11" y="4.5" width="5" height="5" rx="1"/><rect x="7" y="14.5" width="5" height="5" rx="1"/></svg>Personalization</span><span><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Memory</span></div>
+                  <div><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 11v5.5M12 7.6v.4"/></svg>Tips</div>
                 </div>
               </div>
             </aside>
@@ -152,17 +150,17 @@
                 <div class="model rise" id="m-1" hidden>
                   <svg class="mark" id="m-1-mark" width="22" height="22" viewBox="0 0 28 28"><rect class="cover" width="28" height="28" rx="6"/><rect class="small" x="13" y="13" width="9" height="9" rx="1"/></svg>
                   <p class="thinking" id="m-1-thinking"><span>Thinking</span><span id="m-1-time">0 s</span></p>
-                  <p id="m-1-text" hidden>I will prove this, then send the proof for review in a separate context.</p>
+                  <p id="m-1-text" hidden>I’ll write a proof and have it checked in a separate context.</p>
                 </div>
                 <div class="card rise" id="m-card" hidden>
                   <span class="cover c-prove">&#8866;</span>
-                  <span class="card-text"><b>Prove</b><span class="card-status" id="card-status"></span></span>
+                  <span class="card-text"><b>Proof</b><span class="card-status" id="card-status"></span></span>
                   <span class="card-open">Open in notebook</span>
                   <span class="card-shown">Shown in the notebook</span>
                 </div>
                 <div class="model rise" id="m-2" hidden>
                   <svg class="mark" width="22" height="22" viewBox="0 0 28 28"><rect class="cover" width="28" height="28" rx="6"/><rect class="small" x="13" y="13" width="9" height="9" rx="1"/></svg>
-                  <p>The proof passed its review on the second attempt. The reviewer&rsquo;s objection and the repair are kept beside it.</p>
+                  <p>The second attempt explains why the closed span is separable. The same model found no further gap. This is not a formal proof.</p>
                 </div>
               </div>
               <div class="pane-col composer" id="composer">
@@ -171,7 +169,6 @@
                   <span class="chip"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 7.5v10.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9.5A1.5 1.5 0 0 0 19 8h-7L10 5.5H5A1.5 1.5 0 0 0 3.5 7z"/></svg>analysis</span>
                   <span class="chip chip-project"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8.5 3.5v17"/><path d="M12 8.5h4.5M12 12h4.5"/></svg>No project</span>
                   <span class="chip chip-attach"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span>Attach files</span></span>
-                  <span class="chip chip-reason"><svg class="ic" viewBox="0 0 24 24"><path d="M9.2 17.5h5.6M10.2 20.5h3.6"/><path d="M12 3.5a6 6 0 0 0-3.9 10.6c.7.6 1.1 1.4 1.1 2.4v1h5.6v-1c0-1 .4-1.8 1.1-2.4A6 6 0 0 0 12 3.5z"/></svg>Reasoning: High</span>
                   <span class="chip chip-send">Send</span>
                 </div>
               </div>
@@ -179,18 +176,14 @@
                 <div class="mini-label">For example</div>
                 <p class="mini-ask">&ldquo;Prove that a bounded sequence in a Hilbert space has a weakly convergent subsequence.&rdquo;</p>
                 <ul class="legend">
-                  <li class="on"><span class="cover c-prove">&#8866;</span><span>Prove</span></li>
-                  <li><span class="cover c-review"><svg class="ic"><use href="#i-check"/></svg></span><span>Proof Check</span></li>
-                  <li><span class="cover c-review">&para;</span><span>Review</span></li>
-                  <li><span class="cover c-review"><svg class="ic"><use href="#i-typo"/></svg></span><span>Typo</span></li>
-                  <li><span class="cover c-literature"><svg class="ic"><use href="#i-search"/></svg></span><span>Literature</span></li>
-                  <li><span class="cover cite c-litcheck">[1]</span><span>Literature Check</span></li>
-                  <li><span class="cover c-explain"><svg class="ic"><use href="#i-bulb"/></svg></span><span>Explain</span></li>
-                  <li><span class="cover c-writeup">&sect;</span><span>Write-Up</span></li>
-                  <li><span class="cover c-revise"><svg class="ic"><use href="#i-pencil"/></svg></span><span>Revise</span></li>
-                  <li><span class="cover c-tikz"><svg class="ic"><use href="#i-brush"/></svg></span><span>TikZ</span></li>
-                  <li><span class="cover c-investigate"><svg class="ic"><use href="#i-invest"/></svg></span><span>Investigate</span></li>
-                  <li><span class="cover c-python"><svg class="ic"><use href="#i-flask"/></svg></span><span>Python Lab</span></li>
+                  <li class="on"><span class="cover c-prove" aria-hidden="true">&#8866;</span><span>Prove and explore</span></li>
+                  <li><span class="cover c-review" aria-hidden="true">&para;</span><span>Read and review</span></li>
+                  <li><span class="cover c-literature" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span><span>Look it up</span></li>
+                  <li><span class="cover c-writeup" aria-hidden="true">&sect;</span><span>Write mathematics</span></li>
+                  <li><span class="cover c-revise" aria-hidden="true"><svg class="ic"><use href="#i-pencil"/></svg></span><span>Change my files</span></li>
+                  <li><span class="cover c-python" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span><span>Code and compute</span></li>
+                  <li><span class="cover c-document" aria-hidden="true"><svg class="ic"><use href="#i-file"/></svg></span><span>Administrative work</span></li>
+                  <li><span class="cover c-style" aria-hidden="true">&#8773;</span><span>Memory and style</span></li>
                 </ul>
               </div>
             </div>
@@ -200,6 +193,7 @@
                 <div class="nb-tabs">
                   <span class="nb-tab">Contents</span>
                   <span class="nb-tab">Findings <small id="nb-findings">0</small></span>
+                  <span class="nb-tab">Plan</span>
                   <span class="nb-tab on"><span class="cover c-prove">&#8866;</span>Proof<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                   <span class="nb-tools"><svg class="ic" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6M4 20l6-6"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                 </div>
@@ -207,17 +201,18 @@
                   <div class="nb-state" id="nb-state"></div>
                   <div class="nb-meta"><span id="nb-attempt">Attempt 1 of 5</span><span class="count" id="nb-count"></span><span id="nb-time">1 min of work</span></div>
                 </div>
-                <div class="nb-seg"><span id="seg-result">Result</span><span id="seg-steps" class="on">Steps<small id="seg-steps-n">1</small></span><span>Checks<small id="seg-checks-n">0</small></span><span>Details</span></div>
+                <div class="nb-seg"><span id="seg-result">Result</span><span id="seg-steps" class="on">Attempts<small id="seg-steps-n">1</small></span><span>Details</span></div>
                 <div class="nb-body">
                   <ol class="steps" id="steps">
-                    <li id="st-1" hidden><i data-sq></i><b>Solve</b><small>The first attempt writes a complete proof.</small></li>
-                    <li id="st-2" hidden><i data-sq></i><b>Review</b><small>A reviewer reads the whole proof in a separate context.</small><small class="objection" id="st-2-obj" hidden>Objection: the closed span of the sequence is used as a separable space, with no reason given.</small></li>
-                    <li id="st-3" hidden><i data-sq></i><b>Repair</b><small>The second attempt answers the objection and keeps the rest.</small></li>
-                    <li id="st-4" hidden><i data-sq></i><b>Review</b><small id="st-4-text">The reviewer reads the repaired proof.</small></li>
+                    <li id="st-1" hidden><i data-sq></i><b>Attempt 1</b><small>Write the proof.</small></li>
+                    <li id="st-2" hidden><i data-sq></i><b>A second reader looks for a gap</b><small>It sees the statement and the proof.</small><small class="objection" id="st-2-obj" hidden>Why is the closed span of the sequence separable?</small></li>
+                    <li id="st-3" hidden><i data-sq></i><b>Attempt 2</b><small>Answer the objection and revise the proof.</small></li>
+                    <li id="st-4" hidden><i data-sq></i><b>Check the new proof</b><small id="st-4-text">A second reader checks the revision.</small></li>
+                    <li id="st-next"><i></i><b>Still to do</b><small>Check the proof and keep the result.</small></li>
                   </ol>
                   <div class="proof rise" id="proof" hidden>
                     <p><b>Theorem.</b> Every bounded sequence (<i>x<sub>n</sub></i>) in a Hilbert space <i>H</i> has a weakly convergent subsequence.</p>
-                    <p><b>Proof.</b> Let <i>M</i> be the closed linear span of the <i>x<sub>n</sub></i>. It is separable, since the finite combinations of the <i>x<sub>n</sub></i> with rational coefficients are dense in it. Fix a dense sequence (<i>y<sub>k</sub></i>) in <i>M</i>.</p>
+                    <p><b>Proof.</b> Let <i>M</i> be the closed linear span of the <i>x<sub>n</sub></i>. It is separable, since the finite combinations of the <i>x<sub>n</sub></i> with rational coefficients (rational real and imaginary parts over the complex field) are dense in it. Fix a dense sequence (<i>y<sub>k</sub></i>) in <i>M</i>.</p>
                     <p>For each <i>k</i> the scalars &#10216;<i>y<sub>k</sub></i>, <i>x<sub>n</sub></i>&#10217; are bounded, so a diagonal extraction gives a subsequence (<i>x<sub>n<sub>j</sub></sub></i>) along which &#10216;<i>y<sub>k</sub></i>, <i>x<sub>n<sub>j</sub></sub></i>&#10217; converges for every <i>k</i>. As <i>C</i> = sup &#8214;<i>x<sub>n</sub></i>&#8214; is finite and (<i>y<sub>k</sub></i>) is dense, &#10216;<i>y</i>, <i>x<sub>n<sub>j</sub></sub></i>&#10217; converges for every <i>y</i> in <i>M</i>. Call the limit &#8467;(<i>y</i>).</p>
                     <p>Then &#8467; is linear and |&#8467;(<i>y</i>)| &le; <i>C</i> &#8214;<i>y</i>&#8214;, so the Riesz representation theorem gives <i>x</i> in <i>M</i> with &#8467;(<i>y</i>) = &#10216;<i>y</i>, <i>x</i>&#10217;. For <i>y</i> orthogonal to <i>M</i>, both &#10216;<i>y</i>, <i>x<sub>n<sub>j</sub></sub></i>&#10217; and &#10216;<i>y</i>, <i>x</i>&#10217; vanish. Since <i>H</i> = <i>M</i> &oplus; <i>M</i><sup>&perp;</sup>, &#10216;<i>y</i>, <i>x<sub>n<sub>j</sub></sub></i>&#10217; &rarr; &#10216;<i>y</i>, <i>x</i>&#10217; for every <i>y</i> in <i>H</i>.<span class="qed"></span></p>
                   </div>
@@ -262,35 +257,32 @@
         <h2 id="skills-title">What you can ask</h2>
         <div class="eg-label">For example</div>
         <p class="eg-ask" id="eg-ask">&ldquo;Prove that a bounded sequence in a Hilbert space has a weakly convergent subsequence.&rdquo;</p>
-        <!-- Names, summaries and examples come from the app: frontend/src/modeCalls.ts and frontend/src/views/StartPage.tsx. -->
-        <ul class="skills" id="skill-list" aria-label="The assistant's skills">
-          <li class="on" data-example="Prove that a bounded sequence in a Hilbert space has a weakly convergent subsequence."><span class="cover c-prove" aria-hidden="true">&#8866;</span><strong>Prove</strong><small>Prove a statement, review the proof, and repair objections.</small></li>
-          <li data-example="Check the proof of Lemma 2 in my notes."><span class="cover c-review" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><strong>Proof Check</strong><small>Check whether a given proof is correct: verdict and located issues.</small></li>
-          <li data-example="Review the manuscript I attached, its statements and its proofs."><span class="cover c-review" aria-hidden="true">&para;</span><strong>Review</strong><small>Review the statements and proofs of an attached manuscript.</small></li>
-          <li data-example="Find the typos and misprints in my draft before I send it."><span class="cover c-review" aria-hidden="true"><svg class="ic"><use href="#i-typo"/></svg></span><strong>Typo</strong><small>List the typos and presentation problems of a manuscript, each correction checked.</small></li>
-          <li data-example="What is known about the narrow escape problem in dimension three?"><span class="cover c-literature" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span><strong>Literature</strong><small>Survey a mathematical question through its main results, methods and sources.</small></li>
-          <li data-example="Where is this inequality stated in the literature?"><span class="cover cite c-litcheck" aria-hidden="true">[1]</span><strong>Literature Check</strong><small>Find or verify a reference for a known result.</small></li>
-          <li data-example="Explain Section 3 of this paper to me."><span class="cover c-explain" aria-hidden="true"><svg class="ic"><use href="#i-bulb"/></svg></span><strong>Explain</strong><small>Explain a result, a passage or a whole paper from its source.</small></li>
-          <li data-example="Write this conversation up as a LaTeX note."><span class="cover c-writeup" aria-hidden="true">&sect;</span><strong>Write-Up</strong><small>Write up results from a conversation, or an attached draft, as a .tex file in your style.</small></li>
-          <li data-example="Change the notation in my file and list every change."><span class="cover c-revise" aria-hidden="true"><svg class="ic"><use href="#i-pencil"/></svg></span><strong>Revise</strong><small>Change a file of your folder that you name or attach, and list every change.</small></li>
-          <li data-example="Draw the domain, with a small window on its boundary."><span class="cover c-tikz" aria-hidden="true"><svg class="ic"><use href="#i-brush"/></svg></span><strong>TikZ</strong><small>Draw a figure as a standalone TikZ file, from a description, an attached picture, or both.</small></li>
-          <li data-example="Make a plan for this problem and follow several lines of attack."><span class="cover c-investigate" aria-hidden="true"><svg class="ic"><use href="#i-invest"/></svg></span><strong>Investigate</strong><small>Make a research plan, follow several lines of work, and bring the findings together.</small></li>
-          <li data-example="Test this conjecture numerically before I try to prove it."><span class="cover c-python" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span><strong>Python Lab</strong><small>Run Python in an isolated sandbox: computations, simulations and plots.</small></li>
+        <!-- Task names and examples follow frontend/src/whatItCanDo.ts. -->
+        <ul class="skills" id="skill-list" aria-label="Examples by task">
+          <li class="on" data-example="Prove that a bounded sequence in a Hilbert space has a weakly convergent subsequence."><span class="cover c-prove" aria-hidden="true">&#8866;</span><strong>Prove and explore</strong><small>Try a proof or explore several lines of attack.</small></li>
+          <li data-example="Review this manuscript before I submit it."><span class="cover c-review" aria-hidden="true">&para;</span><strong>Read and review</strong><small>Check an argument or find typos in a draft.</small></li>
+          <li data-example="What is known about the narrow escape problem in dimension three?"><span class="cover c-literature" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span><strong>Look it up</strong><small>Find a theorem or check a bibliography.</small></li>
+          <li data-example="Write this conversation up as a short note."><span class="cover c-writeup" aria-hidden="true">&sect;</span><strong>Write mathematics</strong><small>Turn notes into LaTeX, a figure or slides.</small></li>
+          <li data-example="Translate Section 2 of paper.tex into English."><span class="cover c-revise" aria-hidden="true"><svg class="ic"><use href="#i-pencil"/></svg></span><strong>Change my files</strong><small>Revise a section or update notation.</small></li>
+          <li data-example="Simulate this SDE and plot ten sample paths."><span class="cover c-python" aria-hidden="true"><svg class="ic"><use href="#i-flask"/></svg></span><strong>Code and compute</strong><small>Test a conjecture or debug a solver.</small></li>
+          <li data-example="Draft an email to the editor asking for two more weeks."><span class="cover c-document" aria-hidden="true"><svg class="ic"><use href="#i-file"/></svg></span><strong>Administrative work</strong><small>Prepare correspondence, forms and tables.</small></li>
+          <li data-example="Use the notation of the project notes."><span class="cover c-style" aria-hidden="true">&#8773;</span><strong>Memory and style</strong><small>Reuse your preferences and project notes.</small></li>
         </ul>
-        <p class="skills-note">You describe the task and the assistant calls the skill it needs. To call one yourself, type <code>@</code> and its name.</p>
+        <p class="skills-note">You can combine tasks in one request. In the app, open Tips to try an example, or type <code>@</code> to choose a worker.</p>
       </section>
 
       <section class="section wrap" aria-labelledby="why">
-        <h2 id="why">Why an open harness?</h2>
+        <h2 id="why">Who controls your workspace?</h2>
         <div class="prose">
-          <p>Researchers and institutions should be able to run and control their own AI systems. This needs models, computing infrastructure, and a harness.</p>
-          <p>As open-weight models improve, we want to make them useful in a mathematician&rsquo;s working environment. Square Harness is our contribution to this effort. We develop it openly so that its workflows can be inspected, adapted, and run on infrastructure you control.</p>
+          <p>You choose where Square Harness runs and which model it uses. You can keep your files and conversations on your own computer and run the model there or on a server in your lab.</p>
+          <p>The source code is available under the <a href="https://github.com/Square-Harness/Square-Harness/blob/main/LICENSE.md">PolyForm Noncommercial License 1.0.0</a>.</p>
         </div>
       </section>
 
       <section class="section wrap" id="run" aria-labelledby="run-title">
         <h2 id="run-title">Run it yourself</h2>
         <div class="prose">
+          <p>See the <a href="/download.html">desktop app for Mac and Linux</a> or run Square Harness from source.</p>
           <p>Run the model, the harness and your workspace on your own computer or research server. This setup needs no model-provider API key.</p>
           <p>Square Harness has been built and optimised for DeepSeek models, today DeepSeek V4.1 Flash. It also runs other open-weight models, such as Qwen.</p>
         </div>
@@ -314,11 +306,11 @@ mkdir -p ~/research/square-workspace
 
       <!-- "New in version" follows the app's frontend/src/whatsNew.ts; update it at each release. -->
       <section class="section wrap" id="new" aria-labelledby="new-title">
-        <h2 id="new-title">New in version 1.1</h2>
+        <h2 id="new-title">New in version 1.6 of the web app</h2>
         <ul class="news">
-          <li><strong>New look</strong><span>A new interface: four themes, eight inks, a choice of backgrounds behind the text or off its edge, and a start page that shows what the skills do.</span></li>
-          <li><strong>No more windows</strong><span>Everything now opens in the notebook beside the conversation: each skill&rsquo;s page, the proofs, the PDFs and the .tex files, as tabs.</span></li>
-          <li><strong>Slides</strong><span>Square Harness can now write the slides of a talk: ask for slides from a paper and Write-Up shows the plan of the talk, then writes a Beamer presentation.</span></li>
+          <li><strong>Try an example</strong><span>Choose from eight tasks on the start page or search Tips. Edit the example in the message box before sending it.</span></li>
+          <li><strong>Follow a proof</strong><span>See what each worker has done and what remains. Open Attempts to compare successive proofs and read the objections that led to each revision.</span></li>
+          <li><strong>Return to your place</strong><span>Reopen a conversation where you left it. The notebook remembers the page you were reading, including files and PDFs.</span></li>
         </ul>
       </section>
 
