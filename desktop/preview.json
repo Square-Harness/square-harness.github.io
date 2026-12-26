@@ -1,0 +1,42 @@
+{
+  "downloads": [
+    {
+      "bytes": 173011037,
+      "file": "Square-Harness-1.6.0-beta.1-macOS-Apple-silicon.dmg",
+      "kind": "dmg",
+      "platform": "macOS-Apple-silicon",
+      "sha256": "eadccf360cfcbfcd34b6ddda84885f54f0b2207a523120a889d75930cdedaad9",
+      "url": "https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.1/Square-Harness-1.6.0-beta.1-macOS-Apple-silicon.dmg"
+    },
+    {
+      "bytes": 149627514,
+      "file": "Square-Harness-1.6.0-beta.1-Linux-x86_64.deb",
+      "kind": "deb",
+      "platform": "Linux-x86_64",
+      "sha256": "46f438b028737b722aac3d3b9647b4a38fddf06d40d64b4ff911fcb00609b93e",
+      "url": "https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.1/Square-Harness-1.6.0-beta.1-Linux-x86_64.deb"
+    },
+    {
+      "bytes": 273234424,
+      "file": "Square-Harness-1.6.0-beta.1-Linux-x86_64.AppImage",
+      "kind": "AppImage",
+      "platform": "Linux-x86_64",
+      "sha256": "78ca55e1e276e3acb9b9c43666499029112714890cbf3d7a1763ba98b32480d2",
+      "url": "https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.1/Square-Harness-1.6.0-beta.1-Linux-x86_64.AppImage"
+    }
+  ],
+  "notes": "First preview of the desktop installer and signed update channel. Use a new work folder or a backup. This Mac beta is not notarized by Apple.",
+  "page": "https://github.com/Square-Harness/Square-Harness/releases/tag/desktop-v1.6.0-beta.1",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbmszQVFLQ3o4R3ZTaldyMVpMMWpJZkV3L0UyYlM2Zyt5YU5wWEk5Q0RZZXB4T0F2cXB1UndDUmlOd3hZL0FSSVUvUEdyUXFpRnRvcVNaN3lCa1oxemVSMk9BSmMyOUFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1Nzg1CWZpbGU6U3F1YXJlLUhhcm5lc3MtMS42LjAtYmV0YS4xLW1hY09TLUFwcGxlLXNpbGljb24uYXBwLnRhci5negl2ZXJzaW9uOjEuNi4wLWJldGEuMQpQM3ZpajgyOWpDT015VkRsVzZYZ2V2U1pYOXVudU1manNOZUFOR0pFL1UybGdzTE02VGxFNGtrV3JOMGRDQnJIYWk0SXE3a3FLS3g3RGtkM09zb1hEQT09Cg==",
+      "url": "https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.1/Square-Harness-1.6.0-beta.1-macOS-Apple-silicon.app.tar.gz"
+    },
+    "linux-x86_64-appimage": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSbmszQVFLQ3o4R29wZGZVYjRnK3dFellZbXFyT3oxaEFaRlRnSHZvSWNwcWZQVUd1UkloNWhaSzllWXdTSlF3TG0yeFFaRXNjVmhmWS83SU9SNzF4L3FwT0NpQUwxNHd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Mjg1Nzg1CWZpbGU6U3F1YXJlLUhhcm5lc3MtMS42LjAtYmV0YS4xLUxpbnV4LXg4Nl82NC5BcHBJbWFnZQl2ZXJzaW9uOjEuNi4wLWJldGEuMQpseTNjTHJkR0E2M1NBaU9kbG9pZS9ldURHR3VVcURZcXBQWTRJczJBQ1RiMmN1eDZsNDB5Q2h3UzlJRE1TVmQ2aHpsaG9rTFpYTitIRE9rcFBWQVdDZz09Cg==",
+      "url": "https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.1/Square-Harness-1.6.0-beta.1-Linux-x86_64.AppImage"
+    }
+  },
+  "pub_date": "2026-12-26T11:51:07Z",
+  "version": "1.6.0-beta.1"
+}
