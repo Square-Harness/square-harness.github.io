@@ -11,13 +11,17 @@ to this GitHub Pages deployment; Cloudflare manages DNS.
 ## Files
 
 - `index.html`: the page, its text and its search metadata. Everything meant to
-  be read is in this file, so the page is complete without JavaScript.
+  be read on the homepage is in this file, so it works without JavaScript.
 - `style.css`: the presentation. It follows the reader's system: the app's Paper
   theme when it is light, Blue when it is dark.
 - `site.js`: the page's motion. It replays a conversation in the miniature,
   cycles the examples of "What you can ask", and turns the square off the right
   edge as the page scrolls. With reduced motion it shows the finished
   conversation, still, and neither cycles the examples nor turns the square.
+- `download.html` lists the desktop app's requirements, installers and
+  installation steps. The entire page works without JavaScript.
+- Installed apps check `desktop/stable.json` or `desktop/preview.json` for
+  updates. Promotion creates the feed for each channel.
 - `contact.js`: the contact dialog.
 - `contact-sent.html`: the page shown after a message is submitted.
 - `assets/`: icons, fonts and their licences.
@@ -40,6 +44,28 @@ Each skill's example is in the `data-example` attribute of its list item.
 "New in version" comes from `frontend/src/whatsNew.ts`. Update both, and the
 version number, at each release.
 
+## Desktop releases
+
+Follow the [Desktop release guide](https://github.com/Square-Harness/Square-Harness/blob/main/desktop/release/RUNBOOK.md)
+in the Square Harness repository. From its `desktop/` directory, run
+`cargo xtask check-site <website-folder>` before a stable build and again
+before publishing the draft. Keep one pair each of the `downloads` and
+`commands` comment markers in `download.html`.
+
+After publication, `cargo xtask promote <feed-url> <website-folder>` checks
+the public files. A prerelease only updates `desktop/preview.json`. A stable
+release writes the feeds and replaces the marked parts of `download.html`.
+Review those changes together before merging. Never edit the generated parts
+or the feeds by hand.
+
+For the first stable promotion, also add a “Download the app” link to
+`/download.html` beside “Open Square Harness” in `index.html`. Until then,
+the homepage links to the desktop information page without offering a download.
+If you withdraw the first release, revert that link with the feeds and page.
+
+Installed apps have the address of the feeds built in. Moving or deleting
+`desktop/stable.json` or the domain stops their updates.
+
 ## Logo, fonts and licences
 
 The logo, palette and fonts come from the
@@ -58,12 +84,12 @@ their upstream licence and notice in `assets/`.
 
 The HTML pages load `style.css`, `site.js`, `contact.js` and the icons with a
 `v` query value, such as `style.css?v=20261205-redesign`. When you change one of
-these files, change its `v` value in both HTML pages so that returning browsers
+these files, change its `v` value in every HTML page so that returning browsers
 fetch the new version.
 
 ## Search
 
-`robots.txt` and `sitemap.xml` allow discovery of the canonical homepage.
+`robots.txt` and `sitemap.xml` allow discovery of the homepage and the download page.
 Search engines decide when to crawl and index it.
 
 ## Contact
