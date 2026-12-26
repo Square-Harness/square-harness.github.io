@@ -3,10 +3,10 @@
 The organization website: <https://squareharness.org/>.
 The hosted application: <https://app.squareharness.org/>.
 
-GitHub Pages publishes the root of `main`. The site is plain HTML, CSS and two
-small scripts, with no build step. The Open Square Harness buttons lead to the
-separate, protected app subdomain. The `CNAME` file attaches `squareharness.org`
-to this GitHub Pages deployment; Cloudflare manages DNS.
+GitHub Pages publishes the root of `main`. The site uses plain HTML, CSS and
+JavaScript with no build step. “Download the app” opens the desktop page.
+“Open web app” leads to the separate, invitation-only service. The `CNAME`
+file attaches `squareharness.org` to GitHub Pages. Cloudflare manages DNS.
 
 ## Files
 
@@ -19,7 +19,9 @@ to this GitHub Pages deployment; Cloudflare manages DNS.
   edge as the page scrolls. With reduced motion it shows the finished
   conversation, still, and neither cycles the examples nor turns the square.
 - `download.html` lists the desktop app's requirements, installers and
-  installation steps. The entire page works without JavaScript.
+  installation steps. All links, checksums and commands work without JavaScript.
+- `download.js` adds Copy command buttons for published commands. If clipboard
+  access fails, it selects the command for manual copying.
 - Installed apps check `desktop/stable.json` or `desktop/preview.json` for
   updates. Promotion creates the feed for each channel.
 - `contact.js`: the contact dialog.
@@ -37,36 +39,47 @@ Below 752 px of viewport width it shows the conversation alone.
 
 ## Content that comes from the app
 
-The skills' names, summaries and examples come from the app:
-`frontend/src/modeCalls.ts` and `frontend/src/views/StartPage.tsx` in the
+The eight tasks and examples follow `frontend/src/whatItCanDo.ts` in the
 [Square Harness repository](https://github.com/Square-Harness/Square-Harness).
-Each skill's example is in the `data-example` attribute of its list item.
-"New in version" comes from `frontend/src/whatsNew.ts`. Update both, and the
-version number, at each release.
+Each task’s example is in the `data-example` attribute of its list item.
+Update the miniature and “New in version” against the web app’s changelog and
+`frontend/src/whatsNew.ts` at each web release. The desktop version is tracked
+separately by the release tool.
 
 ## Desktop releases
 
 Follow the [Desktop release guide](https://github.com/Square-Harness/Square-Harness/blob/main/desktop/release/RUNBOOK.md)
 in the Square Harness repository. From its `desktop/` directory, run
-`cargo xtask check-site <website-folder>` before a stable build and again
+`cargo xtask check-site <website-folder>` before a public build and again
 before publishing the draft. Keep one pair each of the `downloads` and
-`commands` comment markers in `download.html`.
+`commands` comment markers in `download.html`. Before the first public
+promotion, the page shows availability and requirements without installer links.
 
-After publication, `cargo xtask promote <feed-url> <website-folder>` checks
-the public files. A prerelease only updates `desktop/preview.json`. A stable
-release writes the feeds and replaces the marked parts of `download.html`.
-Review those changes together before merging. Never edit the generated parts
-or the feeds by hand.
+After publication, `cargo xtask promote <feed> <site>` verifies the public
+files and updates the feeds. A preview updates only `desktop/preview.json`.
+Add `--public-beta` to offer a beta on the download page before the first
+stable release. A stable promotion updates the download page by default.
+Review the generated changes together. Never edit the generated parts or
+the feeds by hand.
 
-For the first stable promotion, also add a “Download the app” link to
-`/download.html` beside “Open Square Harness” in `index.html`. Until then,
-the homepage links to the desktop information page without offering a download.
-If you withdraw the first release, revert that link with the feeds and page.
+- A public beta displays a “Public beta” badge and a Mac warning. The Mac
+  action points to the Terminal command. A stable release offers a disk image.
+- Commands use the IDs `install-mac`, `install-deb` and `install-appimage`.
+  The page copies the displayed text from each `pre` verbatim. It does not
+  fetch or run installation scripts.
+- Check the page with and without JavaScript. Test the Mac anchor, copy each
+  command into a text editor, compare its checksum with the download card,
+  and check that each link matches the published release.
 
-Installed apps have the address of the feeds built in. Moving or deleting
-`desktop/stable.json` or the domain stops their updates.
+Installed apps have their channel’s feed address built in. Keep
+`desktop/stable.json`, `desktop/preview.json` and the domain available once
+published.
 
 ## Logo, fonts and licences
+
+The current app is available under the
+[PolyForm Noncommercial License 1.0.0](https://github.com/Square-Harness/Square-Harness/blob/main/LICENSE.md).
+Keep the homepage’s metadata and the download page in sync with that licence.
 
 The logo, palette and fonts come from the
 [Square Harness interface](https://github.com/Square-Harness/Square-Harness/tree/main/frontend).
@@ -82,7 +95,7 @@ their upstream licence and notice in `assets/`.
 
 ## Cache values
 
-The HTML pages load `style.css`, `site.js`, `contact.js` and the icons with a
+The HTML pages load `style.css`, `site.js`, `download.js`, `contact.js` and the icons with a
 `v` query value, such as `style.css?v=20261205-redesign`. When you change one of
 these files, change its `v` value in every HTML page so that returning browsers
 fetch the new version.

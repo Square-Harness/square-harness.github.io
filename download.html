@@ -15,7 +15,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261205">
   <link rel="preload" href="/assets/fonts/square-concrete-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261226-desktop">
+  <link rel="stylesheet" href="/style.css?v=20261226-app">
+  <script src="/download.js?v=20261226-app" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Square Harness">
   <meta property="og:title" content="Square Harness Desktop">
@@ -34,7 +35,7 @@
         <span>Square Harness</span>
       </a>
       <nav aria-label="Project links">
-        <a class="nav-optional" href="/#skills">Skills</a>
+        <a class="nav-optional" href="/#skills">Examples</a>
         <a class="nav-optional" href="/#run">Run it yourself</a>
         <a href="https://github.com/Square-Harness/Square-Harness">GitHub</a>
       </nav>
@@ -43,11 +44,12 @@
     <main>
       <section class="hero wrap">
         <h1>Square Harness Desktop</h1>
-        <p class="lede">Keep your work on your computer. The first time you open the app, connect to a local model or a provider.</p>
+        <p class="lede">Keep your work on your computer. Connect your own model or choose a provider when you open the app. No invitation needed.</p>
+        <p class="cta-note">Available under the <a href="https://github.com/Square-Harness/Square-Harness/blob/main/LICENSE.md">PolyForm Noncommercial License 1.0.0</a>.</p>
         <!-- `cargo xtask promote` in the Square Harness repository writes the two marked parts from the published files. Do not edit them by hand. -->
         <div class="release">
 <!-- downloads -->
-<p class="release-version pending"><strong>The first stable desktop release is in preparation.</strong> In the meantime, you can <a href="/#run">run Square Harness from source</a>.</p>
+<p class="release-version pending"><strong>Desktop downloads are in preparation.</strong> In the meantime, you can <a href="/#run">run Square Harness from source</a>.</p>
 <!-- /downloads -->
         </div>
       </section>
@@ -55,15 +57,20 @@
       <section class="section wrap" aria-labelledby="install-title">
         <h2 id="install-title">Installation on Mac and Linux</h2>
         <ul class="routes">
-          <li><strong>Mac with Apple silicon</strong><span>Requires macOS 14 or later. Look for an Apple chip under Apple menu → About This Mac. Open the disk image, drag Square Harness to Applications and start it there.</span></li>
-          <li><strong>Ubuntu or Debian on x86-64</strong><span>Use Ubuntu 22.04 or a similarly recent system. Open the .deb package with your software installer, then start Square Harness from the applications menu.</span></li>
-          <li><strong>Other Linux on x86-64</strong><span>Keep the AppImage in a folder you can write to, make it executable and open it. Install Perl if you want Square Harness to set up LaTeX.</span></li>
+          <li><strong>Mac with Apple silicon</strong>
+            <span>Requires macOS 14 or later. Look for an Apple chip under Apple menu → About This Mac.</span>
+            <span class="mac-beta">Quit Square Harness. Review the Mac command below, copy it into Terminal and press Return. It checks the download and replaces any installed copy in Applications. Start the app from there.</span>
+            <span class="mac-stable">Open the disk image, drag Square Harness to Applications and start it there.</span>
+          </li>
+          <li><strong>Ubuntu or Debian on x86-64</strong><span>Use Ubuntu 22.04 or a similarly recent system. Open the .deb package with your software installer, then start Square Harness from the applications menu. To update, install the new .deb the same way.</span></li>
+          <li><strong>Other Linux on x86-64</strong><span>Keep the AppImage in a folder you can write to, make it executable and open it. You may need FUSE 2. Install Perl if you want the app to set up LaTeX.</span></li>
         </ul>
-        <details class="terminal">
+        <details class="terminal" open>
           <summary>Install from a terminal</summary>
-          <p>Quit Square Harness first. These commands check the file before installing it.</p>
+          <p>Quit Square Harness. Review the command for your system, then run it in a writable folder. Each command downloads the file and checks its SHA-256 checksum before installing or opening it.</p>
+          <p class="mac-note">On Mac, you need permission to write to Applications. This command replaces an existing copy there.</p>
 <!-- commands -->
-<p class="code-foot">Installation commands will appear here with the first stable release.</p>
+<p class="code-foot">Commands will appear with the installers.</p>
 <!-- /commands -->
         </details>
       </section>
@@ -71,8 +78,8 @@
       <section class="section wrap" aria-labelledby="before-title">
         <h2 id="before-title">Before you start</h2>
         <ul class="facts">
-          <li><strong>A model</strong><span>Connect to OpenRouter, use a Mistral key or choose an OpenAI-compatible server. Provider fees may apply. See the <a href="https://github.com/Square-Harness/Square-Harness/blob/main/LICENSE.md">Square Harness licence</a> for terms of use.</span></li>
-          <li><strong>Your data</strong><span>Choose a work folder. Your model receives relevant messages and file contents. Before opening an existing folder, back it up, including <code>.mathagent/</code>. Older versions may be unable to open updated conversations.</span></li>
+          <li><strong>A model</strong><span>Connect to OpenRouter, use a Mistral key or choose an OpenAI-compatible server. Provider fees may apply. Choose Open without a model to browse saved work.</span></li>
+          <li><strong>Your data</strong><span>Try a new work folder first. Your model receives relevant messages and file contents. Before opening an existing folder, back it up, including <code>.mathagent/</code>. Older versions may be unable to open updated conversations.</span></li>
           <li><strong>Offline use</strong><span>You can edit saved work and use a local model offline. Hosted models, literature searches and downloads of LaTeX packages need an internet connection.</span></li>
         </ul>
       </section>
@@ -80,7 +87,7 @@
       <section class="section wrap" aria-labelledby="keep-title">
         <h2 id="keep-title">Update or remove</h2>
         <ul class="facts">
-          <li><strong>Update</strong><span>The app checks for updates daily. You can turn this off in Workspace. On Mac and with the AppImage, approve the download and quit to install. If you installed a .deb, install the new package over the old one.</span></li>
+          <li><strong>Update</strong><span>The app checks daily. Use Workspace → Check for Updates to check now. On Mac and with the AppImage, approve the download and quit to install. For a .deb, install the new package yourself.</span><span class="beta-updates">The beta follows the preview channel and may offer another beta.</span></li>
           <li><strong>Remove</strong><span>Use Forget key for each saved provider, then delete the app or uninstall the package. Your work folder stays on your computer.</span></li>
           <li><strong>Help</strong><span>Read the <a href="https://github.com/Square-Harness/Square-Harness/blob/main/docs/guide.md#the-desktop-app">desktop guide</a>, browse <a href="https://github.com/Square-Harness/Square-Harness/releases?q=desktop">GitHub releases</a> or <a href="https://github.com/Square-Harness/Square-Harness/issues">report a problem</a>.</span></li>
         </ul>

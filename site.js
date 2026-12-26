@@ -61,7 +61,11 @@
   function step(id, state) {
     const li = $(id);
     li.hidden = false;
+    li.dataset.phase = state === 'running' ? 'Now' : 'Done';
     li.querySelector('[data-sq], .sq').outerHTML = square(state);
+    $('st-next').hidden = state === 'reviewed';
+    $('st-next').querySelector('small').textContent = id === 'st-2' || id === 'st-4'
+      ? 'Keep the result and the review.' : 'Check the proof and keep the result.';
   }
   function status(label, state, attempt, done, running, time) {
     const html = `${square(state)}<span>${label}</span>`;
@@ -112,21 +116,21 @@
     }],
     [7700, () => stage.classList.add('s-nb')],
     [9300, () => {
-      step('st-1', 'complete'); step('st-2', 'running'); $('seg-steps-n').textContent = '2';
+      step('st-1', 'complete'); step('st-2', 'running');
       status('Attempt 1, in review', 'running', 'Attempt 1 of 5', 0, true, '2 min of work');
     }],
     [10900, () => {
-      step('st-2', 'gap'); $('st-2-obj').hidden = false; $('seg-checks-n').textContent = '1'; $('nb-findings').textContent = '1';
-      step('st-3', 'running'); $('seg-steps-n').textContent = '3';
-      status('Attempt 2, repairing an objection', 'running', 'Attempt 2 of 5', 1, true, '3 min of work');
+      step('st-2', 'gap'); $('st-2-obj').hidden = false; $('nb-findings').textContent = '1';
+      step('st-3', 'running'); $('seg-steps-n').textContent = '2';
+      status('Revising the proof', 'running', 'Attempt 2 of 5', 1, true, '3 min of work');
     }],
     [12700, () => {
-      step('st-3', 'complete'); step('st-4', 'running'); $('seg-steps-n').textContent = '4';
+      step('st-3', 'complete'); step('st-4', 'running');
       status('Attempt 2, in review', 'running', 'Attempt 2 of 5', 1, true, '5 min of work');
     }],
     [14300, () => {
-      step('st-4', 'reviewed'); $('st-4-text').textContent = 'No objection left.'; $('seg-checks-n').textContent = '2';
-      status('Model-reviewed proof', 'reviewed', 'Attempt 2 of 5', 2, false, '6 min of work');
+      step('st-4', 'reviewed'); $('st-4-text').textContent = 'No objection left.';
+      status('A second reader found no gap.', 'reviewed', 'Attempt 2 of 5', 2, false, '6 min of work');
       $('parallel').textContent = '0/10';
     }],
     [15300, () => {
