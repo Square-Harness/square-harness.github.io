@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261205">
   <link rel="preload" href="/assets/fonts/square-concrete-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261226-app">
+  <link rel="stylesheet" href="/style.css?v=20261226-access">
   <script src="/site.js?v=20261226-app" defer></script>
   <script src="/contact.js?v=20261205-redesign" defer></script>
   <meta property="og:type" content="website">
@@ -98,7 +98,10 @@
         <a class="nav-optional" href="https://github.com/Square-Harness/Square-Harness">GitHub</a>
         <button class="linklike" type="button" data-contact-open aria-haspopup="dialog" aria-controls="contact-dialog" hidden>Contact</button>
         <noscript><a href="mailto:vincent.boulard@enpc.fr">Contact</a></noscript>
-        <a class="btn btn-primary" href="/download.html">Download the app</a>
+        <span class="app-links">
+          <a class="btn btn-primary" href="https://app.squareharness.org" aria-describedby="web-access">Open web app</a>
+          <a class="btn btn-primary" href="/download.html" aria-describedby="desktop-access">Download the app</a>
+        </span>
       </nav>
     </header>
 
@@ -107,11 +110,13 @@
         <h1>A research assistant for mathematics.</h1>
         <p class="lede">Explore a conjecture, check a proof or turn your notes into a paper. Choose a language model running on your computer, in your lab or with a provider.</p>
         <div class="cta">
-          <a class="btn btn-primary btn-large" href="/download.html">Download the app</a>
-          <a href="https://app.squareharness.org">Open web app (invite only)</a>
+          <span class="app-links">
+            <a class="btn btn-primary btn-large" href="https://app.squareharness.org" aria-describedby="web-access">Open web app</a>
+            <a class="btn btn-primary btn-large" href="/download.html" aria-describedby="desktop-access">Download the app</a>
+          </span>
           <a href="https://github.com/Square-Harness/Square-Harness">GitHub repository</a>
         </div>
-        <p class="cta-note">Desktop for Mac with Apple silicon and Linux on x86-64. No invitation needed.</p>
+        <p class="cta-note"><span id="web-access">The web app is invite-only.</span> <span id="desktop-access">No invitation is needed for the desktop app on Mac (Apple silicon) or Linux (x86-64).</span></p>
       </section>
 
       <!-- A miniature of the interface, in its start state. site.js replays a conversation in it; the caption describes it. -->
