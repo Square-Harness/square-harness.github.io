@@ -49,7 +49,7 @@
         <!-- `cargo xtask promote` in the Square Harness repository writes the two marked parts from the published files. Do not edit them by hand. -->
         <div class="release">
 <!-- downloads -->
-<p class="release-version"><span class="release-badge">Public beta</span> Version 1.6.0-beta.2, <time datetime="2026-12-26">2026-12-26</time>. <a href="https://github.com/Square-Harness/Square-Harness/releases/tag/desktop-v1.6.0-beta.2">What is new</a></p>
+<p class="release-version"><span class="release-badge">Public beta</span> Version 1.6.1-beta.1, <time datetime="2026-12-31">2026-12-31</time>. <a href="https://github.com/Square-Harness/Square-Harness/releases/tag/desktop-v1.6.1-beta.1">What is new</a></p>
 <ul class="downloads">
 <li data-system="mac">
 <h2>Mac with Apple silicon</h2>
@@ -57,17 +57,17 @@
 <p>This beta is not notarized by Apple. Review the command before running it.</p>
 <a class="btn btn-large btn-primary" href="#install-mac">Install from Terminal</a>
 <p>174 MB</p>
-<details><summary>SHA-256 checksum</summary><code>b42374c919f1601a14d561c61bcc6fd177261fb7a9ca430f8706e88c9c75d7a1</code></details>
+<details><summary>SHA-256 checksum</summary><code>85b6433338ea9fc59cbcb7f6a1a375ed9f09a64f74e77f11c5e5717184d29642</code></details>
 </li>
 <li data-system="linux">
 <h2>Linux on x86-64</h2>
 <p>Ubuntu 22.04 or later, or a system as recent</p>
-<a class="btn btn-large btn-primary" href="https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-Linux-x86_64.deb">Download for Ubuntu and Debian</a>
+<a class="btn btn-large btn-primary" href="https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-Linux-x86_64.deb">Download for Ubuntu and Debian</a>
 <p>150 MB</p>
-<details><summary>SHA-256 checksum</summary><code>8875ea81e7c0a11f2d6b7acef4387301a51466816f57e0759d6e539d51afc10f</code></details>
-<a class="btn btn-large" href="https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-Linux-x86_64.AppImage">Download AppImage</a>
+<details><summary>SHA-256 checksum</summary><code>19126058dba91acd876e418bc449403c4fd2e4c4c016beb0fb4d217301f5edee</code></details>
+<a class="btn btn-large" href="https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-Linux-x86_64.AppImage">Download AppImage</a>
 <p>274 MB</p>
-<details><summary>SHA-256 checksum</summary><code>ff56d359d629ee3d93b832d4cd6666cd5cc017bdb88265ae0218e6a95641cd19</code></details>
+<details><summary>SHA-256 checksum</summary><code>163bb125dbee7d8ea708d3cc5cae248c9ea22c87a5f8c782e3506517c81dfa92</code></details>
 </li>
 </ul>
 <!-- /downloads -->
@@ -92,15 +92,15 @@
 <!-- commands -->
 <div class="code" id="install-mac">
 <div class="code-head">Mac with Apple silicon</div>
-<pre tabindex="0">curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-macOS-Apple-silicon.dmg &amp;&amp;
-echo "b42374c919f1601a14d561c61bcc6fd177261fb7a9ca430f8706e88c9c75d7a1  Square-Harness-1.6.0-beta.2-macOS-Apple-silicon.dmg" | shasum -a 256 -c &amp;&amp;
+<pre tabindex="0">curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-macOS-Apple-silicon.dmg &amp;&amp;
+echo "85b6433338ea9fc59cbcb7f6a1a375ed9f09a64f74e77f11c5e5717184d29642  Square-Harness-1.6.1-beta.1-macOS-Apple-silicon.dmg" | shasum -a 256 -c &amp;&amp;
 (
   app="/Applications/Square Harness.app"
   stage=$(mktemp -d /Applications/.sqh.XXXXXXXX) || exit 1
   new="$stage/Square Harness.app"
   trap 'rm -rf "$new"; rmdir "$stage"' EXIT
   (
-    hdiutil attach -nobrowse -readonly -mountpoint "$stage/disk" Square-Harness-1.6.0-beta.2-macOS-Apple-silicon.dmg || exit 1
+    hdiutil attach -nobrowse -readonly -mountpoint "$stage/disk" Square-Harness-1.6.1-beta.1-macOS-Apple-silicon.dmg || exit 1
     trap 'hdiutil detach "$stage/disk" || exit 1' EXIT
     ditto "$stage/disk/Square Harness.app" "$new"
   ) || exit 1
@@ -122,17 +122,17 @@ echo "b42374c919f1601a14d561c61bcc6fd177261fb7a9ca430f8706e88c9c75d7a1  Square-H
 </div>
 <div class="code" id="install-deb">
 <div class="code-head">Ubuntu and Debian on x86-64</div>
-<pre tabindex="0">(curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-Linux-x86_64.deb ||
- wget -O Square-Harness-1.6.0-beta.2-Linux-x86_64.deb https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-Linux-x86_64.deb) &amp;&amp;
-echo "8875ea81e7c0a11f2d6b7acef4387301a51466816f57e0759d6e539d51afc10f  Square-Harness-1.6.0-beta.2-Linux-x86_64.deb" | sha256sum -c &amp;&amp;
-sudo apt install ./Square-Harness-1.6.0-beta.2-Linux-x86_64.deb</pre>
+<pre tabindex="0">(curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-Linux-x86_64.deb ||
+ wget -O Square-Harness-1.6.1-beta.1-Linux-x86_64.deb https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-Linux-x86_64.deb) &amp;&amp;
+echo "19126058dba91acd876e418bc449403c4fd2e4c4c016beb0fb4d217301f5edee  Square-Harness-1.6.1-beta.1-Linux-x86_64.deb" | sha256sum -c &amp;&amp;
+sudo apt install ./Square-Harness-1.6.1-beta.1-Linux-x86_64.deb</pre>
 </div>
 <div class="code" id="install-appimage">
 <div class="code-head">Other Linux on x86-64</div>
-<pre tabindex="0">curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.0-beta.2/Square-Harness-1.6.0-beta.2-Linux-x86_64.AppImage &amp;&amp;
-echo "ff56d359d629ee3d93b832d4cd6666cd5cc017bdb88265ae0218e6a95641cd19  Square-Harness-1.6.0-beta.2-Linux-x86_64.AppImage" | sha256sum -c &amp;&amp;
-chmod +x Square-Harness-1.6.0-beta.2-Linux-x86_64.AppImage &amp;&amp;
-./Square-Harness-1.6.0-beta.2-Linux-x86_64.AppImage</pre>
+<pre tabindex="0">curl -fLO https://github.com/Square-Harness/Square-Harness/releases/download/desktop-v1.6.1-beta.1/Square-Harness-1.6.1-beta.1-Linux-x86_64.AppImage &amp;&amp;
+echo "163bb125dbee7d8ea708d3cc5cae248c9ea22c87a5f8c782e3506517c81dfa92  Square-Harness-1.6.1-beta.1-Linux-x86_64.AppImage" | sha256sum -c &amp;&amp;
+chmod +x Square-Harness-1.6.1-beta.1-Linux-x86_64.AppImage &amp;&amp;
+./Square-Harness-1.6.1-beta.1-Linux-x86_64.AppImage</pre>
 </div>
 <!-- /commands -->
         </details>
